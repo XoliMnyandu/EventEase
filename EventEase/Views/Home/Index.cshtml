@@ -1,0 +1,43 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+}
+
+<div class="text-center mb-5">
+    <h1 class="fw-bold">EventEase Booking System</h1>
+    <p class="text-muted">Manage venues, events, and bookings effortlessly</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card dashboard-card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-building fs-1 text-primary"></i>
+                <h5 class="card-title mt-3">Venues</h5>
+                <p class="card-text text-muted">Manage and view all available venues.</p>
+                <a href="/Venues" class="btn btn-primary w-100">Manage Venues</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-calendar-event fs-1 text-success"></i>
+                <h5 class="card-title mt-3">Events</h5>
+                <p class="card-text text-muted">Create and manage events easily.</p>
+                <a href="/Events" class="btn btn-success w-100">Manage Events</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card dashboard-card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <i class="bi bi-journal-check fs-1 text-warning"></i>
+                <h5 class="card-title mt-3">Bookings</h5>
+                <p class="card-text text-muted">Track and manage bookings.</p>
+                <a href="/Bookings" class="btn btn-warning w-100 text-white">View Bookings</a>
+            </div>
+        </div>
+    </div>
+</div>

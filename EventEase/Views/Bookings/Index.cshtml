@@ -1,0 +1,59 @@
+﻿@model IEnumerable<EventEase.Models.Booking>
+@{
+    ViewData["Title"] = "Bookings";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 fw-bold mb-0">Bookings</h1>
+        <div class="text-muted">Manage bookings and attendance per event.</div>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i> Create Booking
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4">Customer</th>
+                    <th>Event</th>
+                    <th>Venue</th>
+                    <th class="text-end">Attendees</th>
+                    <th class="text-end pe-4">Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            No bookings found.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    foreach (var b in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-semibold">@b.CustomerName</div>
+                                @if (!string.IsNullOrWhiteSpace(b.CustomerEmail))
+                                {
+                                    <div class="text-muted small">@b.CustomerEmail</div>
+                                }
+                            </td>
+                            <td>@b.Event?.Name</td>
+                            <td>@b.Event?.Venue?.Name</td>
+                            <td class="text-end">@b.Attendees</td>
+                            <td class="text-end pe-4">@b.CreatedAt.ToLocalTime().ToString("dd MMM yyyy HH:mm")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

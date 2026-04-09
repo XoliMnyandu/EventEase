@@ -1,0 +1,15 @@
+:root {
+    --ee-radius: 14px;
+}
+
+.card {
+    border-radius: var(--ee-radius);
+}
+
+.table thead th {
+    font-weight: 600;
+}
+
+.navbar {
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
